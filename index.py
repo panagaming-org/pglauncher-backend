@@ -26,9 +26,10 @@ db.init_app(app)
 app.app_context().push()
 
 
-from routes import main_api
+from routes import main_api, auth_view 
 
 app.register_blueprint(main_api)
+app.register_blueprint(auth_view, url_prefix="/auth")
 
 if __name__ == "__main__":
     with app.app_context():

@@ -24,11 +24,6 @@ def require_jwt(f):
 
     return wrapper
 
-@auth_api.route("/register", methods=["POST"])
-def register():
-    # Aquí iría la lógica para registrar un nuevo usuario
-    return jsonify({"message": "Registro de usuario exitoso"}), 201
-
 @auth_api.route("/login", methods=["POST"])
 def login():
     return jsonify({"message": "Inicio de sesión exitoso"}), 200
