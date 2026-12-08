@@ -12,6 +12,7 @@ class McUser(db.Model):
     password_hash = db.Column(db.String(255), nullable=False)
     created_at = db.Column(db.DateTime(timezone=True), default=datetime.now(timezone.utc))
     updated_at = db.Column(db.DateTime(timezone=True), default=datetime.now(timezone.utc), onupdate=datetime.now(timezone.utc))
+    verified = db.Column(db.Boolean, default=False)
     is_banned = db.Column(db.Boolean, default=False)
 
     def __repr__(self):

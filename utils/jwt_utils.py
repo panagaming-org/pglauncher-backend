@@ -47,6 +47,7 @@ def decode_token(raw_token: str, prefix: str) -> dict:
         raise ValueError("Formato de Token inválido.")
 
     jwt_part = raw_token.removeprefix(prefix)
+    
     return jwt.decode(
         jwt_part,
         JWT_SECRET_KEY,
