@@ -15,6 +15,7 @@ app = Flask(
     template_folder='templates',
     static_folder='static'
 )
+
 app.secret_key = os.getenv('secret_key')
 app.config['UPLOAD_FOLDER'] = 'static/uploads'
 app.config['SQLALCHEMY_DATABASE_URI'] = DATABASE_URL
@@ -34,4 +35,7 @@ app.register_blueprint(auth_view, url_prefix="/auth")
 if __name__ == "__main__":
     with app.app_context():
         db.create_all()
-    app.run(debug=True, host="0.0.0.0")
+    app.run(
+        debug=True, 
+        host="0.0.0.0"
+    )
