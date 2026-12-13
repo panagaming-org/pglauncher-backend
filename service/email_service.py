@@ -1,4 +1,4 @@
-from flask import Blueprint, jsonify, request, url_for, flash
+from flask import Blueprint, jsonify, request, url_for, flash, session
 from extensions import db
 import os
 import requests
@@ -16,7 +16,6 @@ import utils.html_template_utils as html_template_utils
 from flask.cli import load_dotenv
 
 load_dotenv()
-
 logger = logging.getLogger(__name__)
 
 SMTP_SERVER = os.getenv("SMTP_SERVER")
@@ -107,3 +106,29 @@ def code_expired(ver_code) -> bool:
         expires_at = expires_at.replace(tzinfo=timezone.utc)
 
     return True if expires_at > datetime.now(timezone.utc) else False
+
+def verify_code(email:str, purpose:str, code:int) -> bool:
+    if not email or not purpose or not code:
+        flash("error", "El codigo introducido o no es correcto o no existe.")
+        return False
+    
+    ver_code = verify_code_dao.get_by_email_and_purpose(
+        email=email,
+        purpose=purpose
+    )
+    
+    if not ver_code:
+        flash("error", "El codigo introducido o no es correcto o no existe.")
+        return False
+    
+    if not encrypt_utils.verify_passwd(ver_code.code_hash, str(code)):
+        flash("error", "El codigo introducido o no es correcto o no existe.")
+        return False
+    
+    try:
+        mc_user_dao.change_user_verified(session["username"])
+    except:
+        flash("error", "Hubo un fallo a la hora de verificar la cuenta.")
+        return False
+    
+    return True

@@ -14,6 +14,8 @@ class McUser(db.Model):
     updated_at = db.Column(db.DateTime(timezone=True), default=datetime.now(timezone.utc), onupdate=datetime.now(timezone.utc))
     verified = db.Column(db.Boolean, default=False)
     is_banned = db.Column(db.Boolean, default=False)
+    
+    sessions = db.relationship("SessionToken", back_populates="user", cascade="all, delete-orphan")
 
     def __repr__(self):
         return f'<McUser {self.username}>'

@@ -1,6 +1,7 @@
 from flask import jsonify, Blueprint, request
 from functools import wraps
 from utils.jwt_utils import decode_token
+import service.auth_service as auth_service
 import jwt
 
 auth_api = Blueprint("auth_api", __name__)
@@ -24,6 +25,41 @@ def require_jwt(f):
 
     return wrapper
 
-@auth_api.route("/login", methods=["POST"])
+@auth_api.post("/login")
 def login():
-    return jsonify({"message": "Inicio de sesión exitoso"}), 200
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({
+            "message": "Datos mal intrucidos."
+        }), 400
+    
+    username = data.get("username")
+    passwd = data.get("passwd")
+    
+    if not username or username == "":
+        return jsonify({
+            "message": "Datos mal introducidos."
+        }), 400
+    
+    if not passwd or passwd == "":
+        return jsonify({
+            "message": "Datos mal introducidos."
+        }), 400
+    
+    if not auth_service.user_exists(username):
+        return jsonify({
+            "message": "Usuario no encontrado."
+        }), 404
+    
+    if not auth_service.validate_login(username, passwd):
+        return jsonify({
+            "message": "Datos mal introducidos."
+        }), 400
+    
+    token, jti, expires_at = auth_service.generate_jwt(username)
+    
+    return jsonify({
+        "jti": jti,
+        "token": token,
+        "expires_at": expires_at
+    }), 200

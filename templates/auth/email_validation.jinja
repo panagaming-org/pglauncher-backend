@@ -14,22 +14,12 @@
             </p>
         </div>
 
-        <div id="verify-alert" role="alert" class="alert hidden text-sm py-2.5"></div>
-
-        <form id="verify-form" class="space-y-4" novalidate>
-            <div class="form-control w-full">
-                <label class="label" for="email">
-                    <span class="label-text text-slate-200 font-medium">Correo electrónico</span>
-                </label>
-                <input id="email" name="email" type="email" required placeholder="jugador@panagaming.com"
-                    class="input input-bordered w-full bg-[#0f172a] border-slate-700 text-white focus:border-[#22c55e] focus:outline-none" />
-            </div>
-
+        <form id="verify-form" method="post" class="space-y-4" action="#">
             <div class="form-control w-full">
                 <label class="label" for="token">
                     <span class="label-text text-slate-200 font-medium">Código o token de verificación</span>
                 </label>
-                <input id="token" name="token" type="text" required placeholder="Pega tu código o token"
+                <input id="token" name="code" type="text" required placeholder="Pega tu código o token"
                     class="input input-bordered w-full bg-[#0f172a] border-slate-700 text-white focus:border-[#22c55e] focus:outline-none" />
             </div>
 

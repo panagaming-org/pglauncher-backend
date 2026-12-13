@@ -1,5 +1,5 @@
 import os
-from datetime import datetime
+from datetime import datetime, timedelta
 from flask import Flask, render_template, redirect, session, sessions, url_for, Blueprint, jsonify
 from flask.cli import load_dotenv
 from flask_cors import CORS
@@ -20,6 +20,10 @@ app.secret_key = os.getenv('SECRET_KEY')
 app.config['UPLOAD_FOLDER'] = 'static/uploads'
 app.config['SQLALCHEMY_DATABASE_URI'] = DATABASE_URL
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
+app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(minutes=10)
+
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
 CORS(app, resources={r"/*": {"origins": "*"}})
 
@@ -27,10 +31,11 @@ db.init_app(app)
 app.app_context().push()
 
 
-from routes import main_api, auth_view 
+from routes import main_api, auth_view, auth_api
 
 app.register_blueprint(main_api)
 app.register_blueprint(auth_view, url_prefix="/auth")
+app.register_blueprint(auth_api, url_prefix="/api/auth")
 
 if __name__ == "__main__":
     with app.app_context():

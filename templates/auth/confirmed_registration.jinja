@@ -1,0 +1,40 @@
+{%extends 'base.jinja'%}
+
+{%block title%} Registro Confirmado {%endblock%}
+
+{%block content%}
+<link rel="stylesheet" type="text/css" href="/static/css/main.css" />
+<div class="card mx-auto w-full max-w-lg bg-slate-900 border border-slate-800 shadow-2xl">
+    <div class="card-body gap-4">
+        <div class="flex items-center justify-between">
+            <span class="badge badge-success badge-outline font-semibold tracking-wide">
+                PANAGAMING
+            </span>
+            <span class="badge badge-success text-slate-950 font-semibold">
+                Cuenta verificada
+            </span>
+        </div>
+
+        <h1 class="card-title text-2xl font-bold text-white">
+            ¡Tu correo ha sido confirmado!
+        </h1>
+
+        <p class="text-slate-300 leading-relaxed">
+            Hola <span class="font-semibold text-emerald-400">{{ username }}</span>, tu dirección de correo electrónico
+            ya está confirmada y tu cuenta de <span class="font-semibold text-white">PanaGaming</span> está lista para
+            usarse.
+        </p>
+
+        <div role="alert" class="alert alert-success bg-emerald-950/50 border border-emerald-500/30 text-emerald-200">
+            <span class="text-sm leading-relaxed">
+                Ya puedes volver al <strong>Launcher de PanaGaming</strong>, introducir tu <strong>username</strong> y
+                tu <strong>contraseña</strong> e iniciar sesión para empezar a disfrutar de la experiencia.
+            </span>
+        </div>
+
+        <p class="text-xs text-slate-400 pt-1">
+            Si tú no creaste esta cuenta, puedes ignorar este correo de forma segura.
+        </p>
+    </div>
+</div>
+{%endblock%}

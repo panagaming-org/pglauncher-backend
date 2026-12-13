@@ -2,6 +2,9 @@ import os
 from datetime import datetime, timedelta, timezone
 import uuid
 import jwt
+from flask.cli import load_dotenv
+
+load_dotenv()
 
 JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY")
 JWT_ALGORITHM = "HS256"
@@ -12,7 +15,7 @@ def create_token(
         player_uuid: str,
         ttl_seconds: int,
         prefix: str = "pn_"
-) -> tuple[str, str,]:
+):
     """
     Create a JWT token for a user.
 
@@ -23,7 +26,8 @@ def create_token(
     :param prefix: Prefix for the token (e.g., "Bearer").
     :return: A JWT token as a string.
     """
-
+    
+    ttl_seconds = int(ttl_seconds)
     now = datetime.now(timezone.utc)
     expires_at = now + timedelta(seconds=ttl_seconds)
     jti = str(uuid.uuid4())
@@ -39,8 +43,10 @@ def create_token(
         "exp": int(expires_at.timestamp()),
     }
 
-    encode = jwt.encode(payload, JWT_SECRET_KEY, algorithm=JWT_ALGORITHM)
-    return f"{prefix}{encode}", jti, expires_at
+    encoded = jwt.encode(payload, JWT_SECRET_KEY, algorithm=JWT_ALGORITHM)
+    result = (f"{prefix}{encoded}", jti, expires_at)
+    print("DEBUG create_token:", result)
+    return result
 
 def decode_token(raw_token: str, prefix: str) -> dict:
     if not raw_token or not raw_token.startswith("pn_"):
