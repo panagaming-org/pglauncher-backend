@@ -15,7 +15,7 @@
 
         <div id="form-feedback" role="alert" class="alert hidden text-sm py-2.5"></div>
 
-        <form id="register-form" class="space-y-4" novalidate>
+        <form id="register-form" class="space-y-4" method="post" action="{{url_for('auth_view.register')}}">
             <div class="form-control w-full">
                 <label class="label" for="username">
                     <span class="label-text text-slate-200 font-medium">Usuario</span>

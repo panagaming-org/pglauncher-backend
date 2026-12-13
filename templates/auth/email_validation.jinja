@@ -1,13 +1,12 @@
-{%extends base.jinja%}
+{% extends "base.jinja" %}
 
-{%block title%} Verificación de Correo {%endblock%}
+{% block title %} Verificación de Correo {% endblock %}
 
-{%block content%}
+{% block content %}
 <link rel="stylesheet" type="text/css" href="/static/css/main.css" />
-<div class="card w-full max-w-md bg-[#1e293b] border border-slate-700/80 shadow-2xl">
+<div class="card mx-auto w-full max-w-md bg-[#1e293b] border border-slate-700/80 shadow-2xl">
     <div class="card-body gap-5">
         <div>
-            <span class="badge badge-success badge-outline badge-sm font-semibold mb-2">PanaGaming</span>
             <h1 class="card-title text-2xl font-bold text-white">Verifica tu correo</h1>
             <p class="text-sm text-slate-400">
                 Te hemos enviado un código o enlace de verificación. Caduca en
@@ -48,4 +47,4 @@
         </button>
     </div>
 </div>
-{%endblock%}
+{% endblock %}

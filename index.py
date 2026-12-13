@@ -16,7 +16,7 @@ app = Flask(
     static_folder='static'
 )
 
-app.secret_key = os.getenv('secret_key')
+app.secret_key = os.getenv('SECRET_KEY')
 app.config['UPLOAD_FOLDER'] = 'static/uploads'
 app.config['SQLALCHEMY_DATABASE_URI'] = DATABASE_URL
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False

@@ -13,5 +13,4 @@ def validate_register(username: str, email:str, passwd:str) -> bool:
     if mc_user_dao.email_in_use(email):
         flash("error", "El nombre de usuario o correo electronico están en uso.")
         return False
-    
     return True

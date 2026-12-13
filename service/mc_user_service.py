@@ -17,4 +17,3 @@ def register_user(username:str, email:str, passwd:str):
     except Exception as e:
         flash("error", "Hubo un fallo a la hora de registrar un usuario.")
         print(e)
-            

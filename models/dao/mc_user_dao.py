@@ -17,12 +17,16 @@ def email_in_use(email:str) -> bool:
     return True if get_user_by_email(email) else False
 
 def add_user(uuid:str, username:str, email:str, passwd_hash:str):
-    new_user = McUser(
-        uuid=uuid,
-        username=username,
-        email=email,
-        password_hash=passwd_hash
-    )
-    db.session.add(new_user)
-    db.session.commit()
-    
+    try:
+        new_user = McUser(
+            uuid=uuid,
+            username=username,
+            email=email,
+            password_hash=passwd_hash
+        )
+        db.session.add(new_user)
+        db.session.commit()
+    except Exception as e:
+        print(e)
+        db.session.rollback()
+        raise e
