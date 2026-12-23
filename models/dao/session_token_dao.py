@@ -10,6 +10,11 @@ def get_by_user_id(user_id:int) -> SessionToken:
     session_token = db.session.query(SessionToken).filter(SessionToken.user_id == user_id).first()
     return session_token
 
+def get_by_user_id_and_token(user_id:int, last_token:str) -> SessionToken:
+    session_token = db.session.query(SessionToken).filter(
+        SessionToken.user_id == user_id and SessionToken.token == last_token).first()
+    return session_token
+
 def add_session_token(user_id:int, jti:str, token:str, created_at:datetime, revoked_at:datetime = None, expires_at:datetime = None):
     try:
         new_token = SessionToken(

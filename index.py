@@ -17,6 +17,7 @@ app = Flask(
 )
 
 app.secret_key = os.getenv('SECRET_KEY')
+
 app.config['UPLOAD_FOLDER'] = 'static/uploads'
 app.config['SQLALCHEMY_DATABASE_URI'] = DATABASE_URL
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
@@ -31,11 +32,12 @@ db.init_app(app)
 app.app_context().push()
 
 
-from routes import main_api, auth_view, auth_api
+from routes import main_api, auth_view, auth_api, mc_users_api
 
 app.register_blueprint(main_api)
 app.register_blueprint(auth_view, url_prefix="/auth")
 app.register_blueprint(auth_api, url_prefix="/api/auth")
+app.register_blueprint(mc_users_api, url_prefix="/api/users")
 
 if __name__ == "__main__":
     with app.app_context():

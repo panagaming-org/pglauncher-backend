@@ -63,3 +63,42 @@ def login():
         "token": token,
         "expires_at": expires_at
     }), 200
+
+
+@auth_api.post("/new/token")
+def new_token():
+    data = request.get_json(silent=True)
+    if not isinstance(data, dict):
+        return jsonify({
+            "message": "Datos mal introducidos."
+        }), 400
+    
+    username = data.get("username")
+    last_token = data.get("token")
+    
+    if not username or username == "":
+        return jsonify({
+            "message": "Datos mal introducidos."
+        }), 400
+    
+    if not last_token or last_token == "":
+        return jsonify({
+            "message": "Datos mal introducidos."
+        }), 400
+    
+    if not auth_service.check_username_and_token(username, last_token):
+        return jsonify({
+            "message": "Token no encontrado."
+        }), 404
+    
+    token, jti, expires_at = auth_service.generate_jwt(username)
+    
+    return jsonify({
+        "jti": jti,
+        "token": token,
+        "expires_at": expires_at
+    }), 200
+    
+    
+    
+    

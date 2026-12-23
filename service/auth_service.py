@@ -26,9 +26,6 @@ def validate_register(username: str, email:str, passwd:str) -> bool:
         return False
     return True
 
-def user_exists(username:str) -> bool:
-    return True if mc_user_dao.get_user_by_username(username) else False
-    
 def validate_login(username:str, passwd:str) -> bool:
     mc_user = mc_user_dao.get_user_by_username(username)
     if not mc_user:
@@ -95,3 +92,19 @@ def token_expired(username:str) -> bool:
         expires_at = expires_at.replace(tzinfo=timezone.utc)
     
     return True if expires_at > datetime.now(timezone.utc) else False
+
+def check_username_and_token(username:str, token:str) -> bool:
+    user = mc_user_dao.get_user_by_username(username)
+    if not user:
+        return False
+    
+    last_session_token = session_token_dao.get_by_user_id_and_token(
+        user_id=user.id, 
+        last_token=token
+    )
+    
+    if not last_session_token:
+        return False
+    
+    session_token_dao.delete_token(last_session_token.id)
+    return True

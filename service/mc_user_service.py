@@ -17,3 +17,7 @@ def register_user(username:str, email:str, passwd:str):
     except Exception as e:
         flash("error", "Hubo un fallo a la hora de registrar un usuario.")
         print(e)
+
+def user_registered(username:str) -> bool:
+    user = mc_user_dao.get_user_by_username(username)
+    return True if user and user.verified else False

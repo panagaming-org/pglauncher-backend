@@ -11,7 +11,6 @@ class SessionToken(db.Model):
     created_at = db.Column(db.DateTime(timezone=True), default=datetime.utcnow)
     revoked_at = db.Column(db.DateTime(timezone=True), nullable=True)
     expires_at = db.Column(db.DateTime(timezone=True), nullable=True)
-
     
     user = db.relationship("McUser", back_populates="sessions")
 
