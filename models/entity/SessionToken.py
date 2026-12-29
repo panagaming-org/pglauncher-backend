@@ -12,7 +12,7 @@ class SessionToken(db.Model):
     revoked_at = db.Column(db.DateTime(timezone=True), nullable=True)
     expires_at = db.Column(db.DateTime(timezone=True), nullable=True)
     
-    user = db.relationship("McUser", back_populates="sessions")
+    #user = db.relationship("McUser", back_populates="sessions")
 
     @property
     def is_active(self) -> bool:
