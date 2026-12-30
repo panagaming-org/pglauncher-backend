@@ -73,7 +73,7 @@ def generate_email_verify_code(email:str) -> bool:
         if not code_expired(actual_code):
             verify_code_dao.delete_code(actual_code.id)
         else:
-            flash ("info", "Aún tienes un codigo de verificación activado.")
+            flash("Aún tienes un codigo de verificación activado.", "info")
             return False
                 
     code_digits = email_utils.generate_six_digit_code()
@@ -109,7 +109,7 @@ def code_expired(ver_code) -> bool:
 
 def verify_code(email:str, purpose:str, code:int) -> bool:
     if not email or not purpose or not code:
-        flash("error", "El codigo introducido o no es correcto o no existe.")
+        flash("El codigo introducido o no es correcto o no existe.", "error")
         return False
     
     ver_code = verify_code_dao.get_by_email_and_purpose(
@@ -118,17 +118,17 @@ def verify_code(email:str, purpose:str, code:int) -> bool:
     )
     
     if not ver_code:
-        flash("error", "El codigo introducido o no es correcto o no existe.")
+        flash("El codigo introducido o no es correcto o no existe.", "error")
         return False
     
     if not encrypt_utils.verify_passwd(ver_code.code_hash, str(code)):
-        flash("error", "El codigo introducido o no es correcto o no existe.")
+        flash("El codigo introducido o no es correcto o no existe.", "error")
         return False
     
     try:
         mc_user_dao.change_user_verified(session["username"])
     except:
-        flash("error", "Hubo un fallo a la hora de verificar la cuenta.")
+        flash("Hubo un fallo a la hora de verificar la cuenta.", "error")
         return False
     
     return True
