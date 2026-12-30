@@ -5,6 +5,7 @@ from flask.cli import load_dotenv
 from flask_cors import CORS
 from extensions import db
 import psycopg2
+from urllib.parse import quote_plus
 
 load_dotenv()
 
@@ -14,7 +15,12 @@ PG_HOST = os.getenv("pg_host")
 PG_PORT = os.getenv("pg_port")
 PG_DATABASE = os.getenv("pg_database")
 
-DATABASE_URL = f"postgresql://{PG_USER}.lnddoslheczvndurigxr:{PG_PASSWORD}@{PG_HOST}:{PG_PORT}/{PG_DATABASE}"
+user = f"{PG_USER}.lnddoslheczvndurigxr"
+password = quote_plus(PG_PASSWORD or "")
+DATABASE_URL = (
+    f"postgresql+psycopg2://{user}:{password}@{PG_HOST}:{PG_PORT}/{PG_DATABASE}"
+    "?sslmode=require"
+)
 
 app = Flask(
     __name__,
