@@ -8,7 +8,13 @@ import psycopg2
 
 load_dotenv()
 
-DATABASE_URL = f"postgresql+psycopg2://{os.getenv('pg_user')}:{os.getenv('pg_password')}@{os.getenv('pg_host')}:{os.getenv('pg_port')}/{os.getenv('pg_database')}"
+PG_USER = os.getenv("pg_user")
+PG_PASSWORD = os.getenv("pg_password")
+PG_HOST = os.getenv("pg_host")
+PG_PORT = os.getenv("pg_port")
+PG_DATABASE = os.getenv("pg_database")
+
+DATABASE_URL = f"postgresql://{PG_USER}.lnddoslheczvndurigxr:{PG_PASSWORD}@{PG_HOST}:{PG_PORT}/{PG_DATABASE}"
 
 app = Flask(
     __name__,
@@ -28,8 +34,20 @@ app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
 CORS(app, resources={r"/*": {"origins": "*"}})
 
+def _init_db_if_enabled(app, db):
+    auto_create = os.getenv("AUTO_CREATE_TABLES", "true").strip().lower() == "true"
+    if not auto_create:
+        return
+
+    with app.app_context():
+        # Asegura que SQLAlchemy registre McUser y el resto de entidades
+        import models  # noqa: F401
+        db.create_all()
+
 db.init_app(app)
 app.app_context().push()
+
+_init_db_if_enabled(app, db)
 
 
 from routes import main_api, auth_view, auth_api, mc_users_api
@@ -41,7 +59,9 @@ app.register_blueprint(mc_users_api, url_prefix="/api/users")
 
 if __name__ == "__main__":
     with app.app_context():
+        from models import *
         db.create_all()
+    
     app.run(
         debug=True, 
         host="0.0.0.0"

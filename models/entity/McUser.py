@@ -15,7 +15,7 @@ class McUser(db.Model):
     verified = db.Column(db.Boolean, default=False)
     is_banned = db.Column(db.Boolean, default=False)
     
-    #sessions = db.relationship("SessionToken", back_populates="user", cascade="all, delete-orphan")
+    sessions = db.relationship("SessionToken", back_populates="user", cascade="all, delete-orphan")
 
     def __repr__(self):
         return f'<McUser {self.username}>'
